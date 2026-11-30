@@ -1,12 +1,18 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-11-26 | 共 619 个 PR（已合并 539 · 关闭未合并 25 · 待合并 53）
-> 最后更新：2026-11-26
+> 统计周期：2026-04-11 ~ 2026-11-30 | 共 620 个 PR（已合并 539 · 关闭未合并 25 · 待合并 54）
+> 最后更新：2026-11-30
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
+
+### [#15763](https://github.com/Vispie-AI/VisPie_backend/pull/15763) fix(taplot): compute signed-out Continue playing progress for interactive packages
+- **日期**：2026-11-30 | **状态**：🔀 待合并
+- **问题**：未登录用户首页互动包"继续播放"进度条始终为空。
+- **修复**：添加本地场景追踪并统一进度计算逻辑。
+- **成果**：未登录用户可正确看到互动包播放进度。
 
 ### [#14974](https://github.com/Vispie-AI/VisPie_backend/pull/14974) fix(amy): preserve Lark quoted card content and identity
 - **日期**：2026-11-26 | **状态**：✅ 已合并
