@@ -1,7 +1,7 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-11-30 | 共 620 个 PR（已合并 539 · 关闭未合并 25 · 待合并 54）
-> 最后更新：2026-11-30
+> 统计周期：2026-04-11 ~ 2026-12-01 | 共 621 个 PR（已合并 539 · 关闭未合并 25 · 待合并 55）
+> 最后更新：2026-12-01
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
@@ -1911,6 +1911,12 @@
 ---
 
 ## 二、新功能开发（feat:）
+
+### [#15966](https://github.com/Vispie-AI/VisPie_backend/pull/15966) feat(admin): Quality > Patrol, the daily patrol's records day by day
+- **日期**：2026-12-01 | **状态**：🔀 待合并
+- **问题**：每日巡检结果仅存于 Lark 页面，无法跨天汇总或与其他质检记录统一查看。
+- **修复**：在管理后台新增只读页面 Quality › Patrol（/qa/patrol），以日历点阵展示近 30 天各端巡检结果，并支持逐层追溯至截图证据。
+- **成果**：巡检数据集中可视化，团队可在同一质检面板内纵览多端每日状态并快速定位问题。
 
 ### [#13875](https://github.com/Vispie-AI/VisPie_backend/pull/13875) feat(playtest): wider coverage, and only failures that hold are reported
 - **日期**：2026-11-19 | **状态**：✅ 已合并
