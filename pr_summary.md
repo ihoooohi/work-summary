@@ -1,7 +1,7 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-01 | 共 621 个 PR（已合并 539 · 关闭未合并 25 · 待合并 55）
-> 最后更新：2026-12-01
+> 统计周期：2026-04-11 ~ 2026-12-02 | 共 622 个 PR（已合并 540 · 关闭未合并 25 · 待合并 55）
+> 最后更新：2026-12-02
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
@@ -1911,6 +1911,12 @@
 ---
 
 ## 二、新功能开发（feat:）
+
+### [#15970](https://github.com/Vispie-AI/VisPie_backend/pull/15970) feat(admin): Quality > Patrol drawn as charts instead of text
+- **日期**：2026-12-02 | **状态**：✅ 已合并
+- **问题**：Quality Patrol 页面以纯文本展示巡检结果，内容冗长、难以快速阅读。
+- **修复**：将每日巡检结果改为柱状图展示，失败项置底对齐基准线，并在每日柱下标注各检查面状态。
+- **成果**：Admin Quality Patrol 页面可视化程度大幅提升，巡检结果一目了然。
 
 ### [#15966](https://github.com/Vispie-AI/VisPie_backend/pull/15966) feat(admin): Quality > Patrol, the daily patrol's records day by day
 - **日期**：2026-12-01 | **状态**：🔀 待合并
