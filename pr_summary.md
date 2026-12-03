@@ -1,13 +1,18 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-02 | 共 622 个 PR（已合并 540 · 关闭未合并 25 · 待合并 55）
-> 最后更新：2026-12-02
+> 统计周期：2026-04-11 ~ 2026-12-03 | 共 624 个 PR（已合并 542 · 关闭未合并 25 · 待合并 55）
+> 最后更新：2026-12-03
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
 
+### [#16330](https://github.com/Vispie-AI/VisPie_backend/pull/16330) fix(game-teardown-eval): omit gcloud cat -r when GCS object fits within max bytes
+- **日期**：2026-12-03 | **状态**：✅ 已合并
+- **问题**：`gcloud cat -r` 在文件小于范围上限时报错退出，纯 GCS 游戏蓝图与档案读取失败，评分误判为 39.7% C。
+- **修复**：文件小于上限时省略 `-r` 参数，超出时将边界截断至 `max_bytes-1`。
+- **成果**：四款纯 GCS 游戏全部恢复至 100.0% A 级评分，新增回归单元测试。
 ### [#15763](https://github.com/Vispie-AI/VisPie_backend/pull/15763) fix(taplot): compute signed-out Continue playing progress for interactive packages
 - **日期**：2026-11-30 | **状态**：🔀 待合并
 - **问题**：未登录用户首页互动包"继续播放"进度条始终为空。
@@ -2946,6 +2951,11 @@
 
 ## 三、文档建设（docs:）
 
+### [#16331](https://github.com/Vispie-AI/VisPie_backend/pull/16331) perf(game-teardown-eval): parallelize GCS collection with versioned object cache
+- **日期**：2026-12-03 | **状态**：✅ 已合并
+- **问题**：超 25 款游戏时拆解看板频繁超时，多章节 GCS 包因字母截断丢失超 10 个档案文件。
+- **修复**：引入版本键 GCS 对象缓存、有界线程池（6 游戏并行），并将 `MAX_GCS_DOSSIERS` 从 10 升至 24。
+- **成果**：热缓存运行降至 16s，29 款纯 GCS 游戏全部评分 100.0% A 级，零采集失败。
 ### [#14710](https://github.com/Vispie-AI/VisPie_backend/pull/14710) One card a day for the deploy-started Taplot patrols, and only for product changes
 - **日期**：2026-11-24 | **状态**：✅ 已合并
 - **问题**：Taplot 部署巡检每次触发都发一张 Lark 卡片，两天半内累计 43 条消息，绝大多数显示无异常，严重干扰群组信息。
