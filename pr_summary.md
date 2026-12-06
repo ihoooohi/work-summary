@@ -1,12 +1,18 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-03 | 共 624 个 PR（已合并 542 · 关闭未合并 25 · 待合并 55）
-> 最后更新：2026-12-03
+> 统计周期：2026-04-11 ~ 2026-12-06 | 共 625 个 PR（已合并 542 · 关闭未合并 25 · 待合并 56）
+> 最后更新：2026-12-06
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
+
+### [#16471](https://github.com/Vispie-AI/VisPie_backend/pull/16471) fix(taplot-player): scrubber length & drag fix
+- **日期**：2026-12-06 | **状态**：🔀 待合并
+- **问题**：返回后进度条缩短，播放中无法手指拖动。
+- **修复**：修正返回后保持完整长度并支持拖动手势。
+- **成果**：进度条恢复正常，用户可流畅拖动播放位置。
 
 ### [#16330](https://github.com/Vispie-AI/VisPie_backend/pull/16330) fix(game-teardown-eval): omit gcloud cat -r when GCS object fits within max bytes
 - **日期**：2026-12-03 | **状态**：✅ 已合并
