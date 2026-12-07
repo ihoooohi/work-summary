@@ -1,13 +1,18 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-06 | 共 625 个 PR（已合并 542 · 关闭未合并 25 · 待合并 56）
-> 最后更新：2026-12-06
+> 统计周期：2026-04-11 ~ 2026-12-07 | 共 626 个 PR（已合并 542 · 关闭未合并 25 · 待合并 57）
+> 最后更新：2026-12-07
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
 
+### [#16613](https://github.com/Vispie-AI/VisPie_backend/pull/16613) fix(taplot-player): Continue resumes the scene at the second it was left
+- **日期**：2026-12-07 | **状态**：🔀 待合并
+- **问题**：续看短剧时场景从 0 秒重播，不保存中断秒数。
+- **修复**：每 2 秒写入播放位置记录，Continue 时 seek 到上次秒数。
+- **成果**：续看精准恢复中断进度，观看连贯性提升。
 ### [#16471](https://github.com/Vispie-AI/VisPie_backend/pull/16471) fix(taplot-player): scrubber length & drag fix
 - **日期**：2026-12-06 | **状态**：🔀 待合并
 - **问题**：返回后进度条缩短，播放中无法手指拖动。
