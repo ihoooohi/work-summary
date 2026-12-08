@@ -1,13 +1,18 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-07 | 共 626 个 PR（已合并 542 · 关闭未合并 25 · 待合并 57）
-> 最后更新：2026-12-07
+> 统计周期：2026-04-11 ~ 2026-12-08 | 共 627 个 PR（已合并 543 · 关闭未合并 25 · 待合并 57）
+> 最后更新：2026-12-08
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
 
+### [#16635](https://github.com/Vispie-AI/VisPie_backend/pull/16635) fix(taplot-player): works with their own begin() resume at the second too
+- **日期**：2026-12-08 | **状态**：✅ 已合并
+- **问题**：145 部直播作品中有 22 部使用自定义 `begin()`，导致续播时断点读取逻辑从未执行，仍从场景 0 重启。
+- **修复**：将断点秒数读取移至 Continue 按钮的处理函数（每部作品均有此按钮），并在 `newGame()` 中清除记录以确保新游戏从 0 开始。
+- **成果**：所有自定义 `begin()` 的作品现可正确从中断秒数续播，测试套件 42/42 通过。
 ### [#16613](https://github.com/Vispie-AI/VisPie_backend/pull/16613) fix(taplot-player): Continue resumes the scene at the second it was left
 - **日期**：2026-12-07 | **状态**：🔀 待合并
 - **问题**：续看短剧时场景从 0 秒重播，不保存中断秒数。
