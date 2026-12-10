@@ -1,13 +1,24 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-08 | 共 627 个 PR（已合并 543 · 关闭未合并 25 · 待合并 57）
-> 最后更新：2026-12-08
+> 统计周期：2026-04-11 ~ 2026-12-10 | 共 630 个 PR（已合并 544 · 关闭未合并 25 · 待合并 59）
+> 最后更新：2026-12-10
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
 
+### [#17040](https://github.com/Vispie-AI/VisPie_backend/pull/17040) fix(taplot-release): drop DeepSeek API from release notice headlines and store review summaries
+- **日期**：2026-12-10 | **状态**：🔀 待合并
+- **问题**：Taplot 发版通知卡片标题与商店过审总结硬编码调用 DeepSeek API，存在密钥管理风险。
+- **修复**：移除 DeepSeek 硬编码，改为可选订阅号池网关，未配置时自动降级使用 PR 内置文案。
+- **成果**：彻底解耦 DeepSeek 依赖，发版通知系统更灵活且安全。
+
+### [#17027](https://github.com/Vispie-AI/VisPie_backend/pull/17027) fix(dsh,amy-dsh): move session titles, chat routing defaults, and amy-staging off DeepSeek API
+- **日期**：2026-12-09 | **状态**：✅ 已合并
+- **问题**：会话标题生成、聊天路由默认配置及 amy-staging 仍在调用按量 DeepSeek API，消耗公司余额。
+- **修复**：将三处 DeepSeek 高频调用切换至 Claude 订阅号池，并移除 quota-pool 中的 DeepSeek 白名单例外。
+- **成果**：内部高频调用完成迁移，公司 DeepSeek 余额留给外部必要场景使用。
 ### [#16635](https://github.com/Vispie-AI/VisPie_backend/pull/16635) fix(taplot-player): works with their own begin() resume at the second too
 - **日期**：2026-12-08 | **状态**：✅ 已合并
 - **问题**：145 部直播作品中有 22 部使用自定义 `begin()`，导致续播时断点读取逻辑从未执行，仍从场景 0 重启。
@@ -1933,6 +1944,11 @@
 
 ## 二、新功能开发（feat:）
 
+### [#17034](https://github.com/Vispie-AI/VisPie_backend/pull/17034) feat(superagent): move Super Amy (Cissi) off DeepSeek to Claude/Codex plan
+- **日期**：2026-12-10 | **状态**：🔀 待合并
+- **问题**：Super Amy（Cissi 专属 devbox）仍使用按量 DeepSeek API，存在成本浪费风险。
+- **修复**：将 devbox-superamy 的路由、评估和执行模型全部切换至 Claude/Codex 订阅号池，移除 DeepSeek 兜底配置。
+- **成果**：PR 设为 Draft 待登录态就绪后上线，迁移方案与 Super Quinn/Leo 保持一致。
 ### [#15970](https://github.com/Vispie-AI/VisPie_backend/pull/15970) feat(admin): Quality > Patrol drawn as charts instead of text
 - **日期**：2026-12-02 | **状态**：✅ 已合并
 - **问题**：Quality Patrol 页面以纯文本展示巡检结果，内容冗长、难以快速阅读。
