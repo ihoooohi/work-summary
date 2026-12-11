@@ -1,13 +1,18 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-10 | 共 630 个 PR（已合并 544 · 关闭未合并 25 · 待合并 59）
-> 最后更新：2026-12-10
+> 统计周期：2026-04-11 ~ 2026-12-11 | 共 635 个 PR（已合并 549 · 关闭未合并 25 · 待合并 59）
+> 最后更新：2026-12-11
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
 
+### [#17183](https://github.com/Vispie-AI/VisPie_backend/pull/17183) fix(superagent): stop retrying lark-send-gate permanent blocks (exit 6) and avoid placeholder acks in shared-amy
+- **日期**：2026-12-10 | **状态**：✅ 已合并
+- **问题**：feishu-channel.ts 未识别 lark-send-gate 返回 exit 6（永久拒绝），导致 Outbox 每 5 分钟死循环重试 142+ 次，Amy 健康状态持续报错近 12 小时。
+- **修复**：识别 exit 6 为永久拒绝并立即停止重试，同时过滤 shared-amy 中的占位确认语，避免被闸门误拦截。
+- **成果**：消除持续重试风暴，Amy SuperAgent Outbox 健康状态恢复正常运行。
 ### [#17040](https://github.com/Vispie-AI/VisPie_backend/pull/17040) fix(taplot-release): drop DeepSeek API from release notice headlines and store review summaries
 - **日期**：2026-12-10 | **状态**：🔀 待合并
 - **问题**：Taplot 发版通知卡片标题与商店过审总结硬编码调用 DeepSeek API，存在密钥管理风险。
@@ -1944,6 +1949,29 @@
 
 ## 二、新功能开发（feat:）
 
+### [#17338](https://github.com/Vispie-AI/VisPie_backend/pull/17338) feat(admin-qa): integrate blind media model evaluation console and model-auto-eval sync
+- **日期**：2026-12-11 | **状态**：✅ 已合并
+- **问题**：admin.taplot.ai 缺少媒体模型盲评可视化控制台，George 的 model-auto-eval 自动化评估流程结果无法便捷人工审核。
+- **修复**：在 admin.taplot.ai「Quality › Model eval」路径下集成盲评控制台（/qa/model-eval），对接 model-auto-eval 管道并支持 1 分钟快速脚本盲评工作流。
+- **成果**：模型评估与人工盲审流程打通，管理员可在统一界面查看和操作媒体模型评估结果。
+
+### [#17233](https://github.com/Vispie-AI/VisPie_backend/pull/17233) feat(infra-amy): switch SUPERAGENT_INBOX_MODE from shadow to on
+- **日期**：2026-12-11 | **状态**：✅ 已合并
+- **问题**：Infra Amy SuperAgent 长期处于 shadow 观察模式，未正式接管 Inbox 处理工作，实际消息仍由旧系统处理。
+- **修复**：完成 24 小时 shadow 稳定验证（在线 23.9h、0 卡死、10 项健康全绿）后，将 SUPERAGENT_INBOX_MODE 从 shadow 切换为 on。
+- **成果**：Infra Amy SuperAgent 正式上线，开始独立接管实际 Inbox 任务处理。
+
+### [#17228](https://github.com/Vispie-AI/VisPie_backend/pull/17228) feat(infra-amy): add ended-ticket worktree reclaim, intra-pool Sonnet fallback, and outbox/channel health alerts
+- **日期**：2026-12-11 | **状态**：✅ 已合并
+- **问题**：Infra Amy SuperAgent 切换上线前存在已结束工单 worktree 未回收、单池无模型兜底、outbox/channel 健康无告警三项核心缺口。
+- **修复**：新增白名单校验的 worktree 自动回收、池内 Sonnet 模型兜底，以及 outbox 与 channel 健康状态告警机制。
+- **成果**：三项基础设施缺口补齐，系统可靠性和可观测性显著提升，为正式上线提供保障。
+
+### [#17184](https://github.com/Vispie-AI/VisPie_backend/pull/17184) feat(superagent): port Yohan stall-watch, OOMPolicy=continue, and systemd timer jitter
+- **日期**：2026-12-10 | **状态**：✅ 已合并
+- **问题**：公司 SuperAgent 底座缺少 Yohan VPS 中的卡顿自动监控、OOM 重启策略和 systemd 计时器抖动功能，稳定性不足。
+- **修复**：移植 StallWatch 卡住监控（带状态文件）、OOMPolicy=continue 重启策略及 systemd 计时器随机抖动三项稳定性能力到通用底座。
+- **成果**：底座可自动检测并恢复卡死状态，减少 OOM 造成的服务中断，整体稳定性显著提升。
 ### [#17034](https://github.com/Vispie-AI/VisPie_backend/pull/17034) feat(superagent): move Super Amy (Cissi) off DeepSeek to Claude/Codex plan
 - **日期**：2026-12-10 | **状态**：🔀 待合并
 - **问题**：Super Amy（Cissi 专属 devbox）仍使用按量 DeepSeek API，存在成本浪费风险。
