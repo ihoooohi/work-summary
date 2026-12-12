@@ -1,7 +1,7 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-11 | 共 635 个 PR（已合并 549 · 关闭未合并 25 · 待合并 59）
-> 最后更新：2026-12-11
+> 统计周期：2026-04-11 ~ 2026-12-12 | 共 638 个 PR（已合并 552 · 关闭未合并 25 · 待合并 59）
+> 最后更新：2026-12-12
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
@@ -1949,6 +1949,17 @@
 
 ## 二、新功能开发（feat:）
 
+### [#17355](https://github.com/Vispie-AI/VisPie_backend/pull/17355) feat(taplot-admin): new-model auto-discovery queue (P2), I2V lock-face / 1-min launch & L0+L1 auto-screening (P0)
+- **日期**：2026-12-12 | **状态**：✅ 已合并
+- **问题**：新模型发现依赖开发者个人 devbox，P0 自动筛选缺失，I2V 评测入口不完整。
+- **修复**：将新模型自动发现迁入 taplot-admin（每 12h 自动刷新，扫描三个上游源），并实现 L0+L1 自动筛查及 I2V 锁脸一分钟发起。
+- **成果**：新模型监控和预筛选完全在 admin 侧闭环，P0 自动过滤大幅减少人工评审量。
+
+### [#17353](https://github.com/Vispie-AI/VisPie_backend/pull/17353) feat(taplot-admin): one-click data-gateway launch & status sync for Quality › Model eval
+- **日期**：2026-12-12 | **状态**：✅ 已合并
+- **问题**：Taplot-admin 质量模型评测页缺乏自动发起数据网关任务的入口，需手动操作。
+- **修复**：新增一键发起（POST /qa/model-eval/launch）和状态同步（POST /qa/model-eval/sync）接口，复用现有 agent_media 通道并支持预算硬上限约束。
+- **成果**：管理员可在评测页直接对多模型并发下发任务，盲测评分完全自动化。
 ### [#17338](https://github.com/Vispie-AI/VisPie_backend/pull/17338) feat(admin-qa): integrate blind media model evaluation console and model-auto-eval sync
 - **日期**：2026-12-11 | **状态**：✅ 已合并
 - **问题**：admin.taplot.ai 缺少媒体模型盲评可视化控制台，George 的 model-auto-eval 自动化评估流程结果无法便捷人工审核。
@@ -3011,6 +3022,11 @@
 
 ## 三、文档建设（docs:）
 
+### [#17356](https://github.com/Vispie-AI/VisPie_backend/pull/17356) refactor(taplot-admin): declutter Quality › Model eval UI — runs first, collapsible launch bar, compact 5-col watch queue with search & top-8 cap
+- **日期**：2026-12-12 | **状态**：✅ 已合并
+- **问题**：模型评测页内容密集，历史评测结果被目录行推挤到屏幕下方，操作流程不直观。
+- **修复**：将已有评测记录提至页首，启动栏改为可折叠抽屉，新模型监控队列压缩为 5 列并限制初始显示 Top 8。
+- **成果**：核心评测工作流在首屏即可完整浏览，页面信息密度显著降低，扫描效率提升。
 ### [#16331](https://github.com/Vispie-AI/VisPie_backend/pull/16331) perf(game-teardown-eval): parallelize GCS collection with versioned object cache
 - **日期**：2026-12-03 | **状态**：✅ 已合并
 - **问题**：超 25 款游戏时拆解看板频繁超时，多章节 GCS 包因字母截断丢失超 10 个档案文件。
