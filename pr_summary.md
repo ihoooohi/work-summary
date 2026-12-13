@@ -1,13 +1,30 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-12 | 共 638 个 PR（已合并 552 · 关闭未合并 25 · 待合并 59）
-> 最后更新：2026-12-12
+> 统计周期：2026-04-11 ~ 2026-12-13 | 共 642 个 PR（已合并 556 · 关闭未合并 25 · 待合并 59）
+> 最后更新：2026-12-13
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
 
+### [#17406](https://github.com/Vispie-AI/VisPie_backend/pull/17406) fix(taplot-admin): display AI QA screening results directly without folding
+- **日期**：2026-12-13 | **状态**：✅ 已合并
+- **问题**：盲评详情页的 AI 初筛结果条与视频下方质检卡片藏在折叠块内，评审者须手动展开才能查看筛查结论。
+- **修复**：将 AI 初筛条与逐槽质检徽章改为直接可见，并更新回归断言确保无需展开即可检测到这些元素。
+- **成果**：盲评页初筛信息开箱即见，`go test -race` 全量通过。
+
+### [#17399](https://github.com/Vispie-AI/VisPie_backend/pull/17399) fix(taplot-admin): inject qaModelEvalScript & CSP hash on /qa/model-eval list page
+- **日期**：2026-12-13 | **状态**：✅ 已合并
+- **问题**：`qaModelEvalScript` 与 CSP 哈希仅注入评测详情页，列表页缺失导致"展开模型"按钮、即时搜索框和快捷评测按钮全部失效。
+- **修复**：在列表页处理器同样注入脚本与 CSP 哈希，并添加回归断言验证列表页包含正确的 `Content-Security-Policy` 头。
+- **成果**：列表页全部交互功能恢复正常，回归测试通过。
+
+### [#17395](https://github.com/Vispie-AI/VisPie_backend/pull/17395) fix(taplot-admin): show blind Version A/B in auto-screening table and per-slot L0/L1 badges under videos
+- **日期**：2026-12-13 | **状态**：✅ 已合并
+- **问题**：盲评运行页自动初筛表格仅显示"匿名模型 #1/#2"，未标明槽位（版本 A/B），评审者无法准确定位问题视频。
+- **修复**：单脚本盲评按加密洗牌顺序显示"版本 A/B"，每个视频卡下方新增 L0/L1 徽章与失败原因，揭盲后附带"模型名（版本 A）"。
+- **成果**：评审者可一眼定位问题槽位，测试断言确认无真实模型名泄漏，全量通过。
 ### [#17183](https://github.com/Vispie-AI/VisPie_backend/pull/17183) fix(superagent): stop retrying lark-send-gate permanent blocks (exit 6) and avoid placeholder acks in shared-amy
 - **日期**：2026-12-10 | **状态**：✅ 已合并
 - **问题**：feishu-channel.ts 未识别 lark-send-gate 返回 exit 6（永久拒绝），导致 Outbox 每 5 分钟死循环重试 142+ 次，Amy 健康状态持续报错近 12 小时。
@@ -1949,6 +1966,11 @@
 
 ## 二、新功能开发（feat:）
 
+### [#17404](https://github.com/Vispie-AI/VisPie_backend/pull/17404) feat(taplot-admin): redesign Quality › Model eval workbench UI & stop-loss fast-close flow
+- **日期**：2026-12-13 | **状态**：✅ 已合并
+- **问题**：评测控制台布局凌乱、止损流程缺失，评审员须多次切换页面完成视频对比与打分，整体效率低。
+- **修复**：重新设计为双标签控制台与四列宽表，新增"止损快速结案"功能，左侧 9:16 双栏同步视频、右侧触感评分药丸，盲评期间折叠 AI 筛查信息防止锚定偏差。
+- **成果**：`go test -race` 全量通过，本地 1440×980 预览确认五种状态均正常，止损结案可自动跳过人工打分。
 ### [#17355](https://github.com/Vispie-AI/VisPie_backend/pull/17355) feat(taplot-admin): new-model auto-discovery queue (P2), I2V lock-face / 1-min launch & L0+L1 auto-screening (P0)
 - **日期**：2026-12-12 | **状态**：✅ 已合并
 - **问题**：新模型发现依赖开发者个人 devbox，P0 自动筛选缺失，I2V 评测入口不完整。
