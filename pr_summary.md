@@ -1,12 +1,18 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-13 | 共 642 个 PR（已合并 556 · 关闭未合并 25 · 待合并 59）
-> 最后更新：2026-12-13
+> 统计周期：2026-04-11 ~ 2026-12-14 | 共 644 个 PR（已合并 557 · 关闭未合并 25 · 待合并 60）
+> 最后更新：2026-12-14
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
+
+### [#17438](https://github.com/Vispie-AI/VisPie_backend/pull/17438) fix(taplot): start Auto at 720p and prefer 1080p on known fast connections
+- **日期**：2026-12-14 | **状态**：✅ 已合并
+- **问题**：Taplot 互动剧自动画质首帧始终以 480p 开始，即使网速足够也无法在首帧选择更高分辨率。
+- **修复**：普通网络下将 Auto 初始目标提升至 720p，已知快速连接设备在有对应片源且上限允许时优先 1080p。
+- **成果**：Dead Girlfriend 等标准互动剧首帧可正确以 720p 或 1080p 播放，弱网和省流模式仍走 480p。
 
 ### [#17406](https://github.com/Vispie-AI/VisPie_backend/pull/17406) fix(taplot-admin): display AI QA screening results directly without folding
 - **日期**：2026-12-13 | **状态**：✅ 已合并
@@ -3043,6 +3049,12 @@
 ---
 
 ## 三、文档建设（docs:）
+
+### [#17429](https://github.com/Vispie-AI/VisPie_backend/pull/17429) perf(ci): parallelize devbox web-gateway & roster-db jobs and skip roster-db for isolated admin_qa changes
+- **日期**：2026-12-14 | **状态**：🔀 待合并
+- **问题**：Devbox PR CI 串行执行 roster-db 任务（约 12 分钟）和 3 个 web-gateway 分片，导致整体 CI 耗时过长。
+- **修复**：roster-db 拆为 3 个并行 matrix 任务，web-gateway -race 分片从 3 增至 6，仅改 admin_qa 文件的 PR 跳过 roster-db。
+- **成果**：CI 单次运行耗时显著缩短，测试覆盖率保持不变，新增 unittest 确保 admin_qa 文件不触碰 Postgres。
 
 ### [#17356](https://github.com/Vispie-AI/VisPie_backend/pull/17356) refactor(taplot-admin): declutter Quality › Model eval UI — runs first, collapsible launch bar, compact 5-col watch queue with search & top-8 cap
 - **日期**：2026-12-12 | **状态**：✅ 已合并
