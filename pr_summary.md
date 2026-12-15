@@ -1,12 +1,18 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-14 | 共 644 个 PR（已合并 557 · 关闭未合并 25 · 待合并 60）
-> 最后更新：2026-12-14
+> 统计周期：2026-04-11 ~ 2026-12-15 | 共 645 个 PR（已合并 558 · 关闭未合并 25 · 待合并 60）
+> 最后更新：2026-12-15
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
+
+### [#17598](https://github.com/Vispie-AI/VisPie_backend/pull/17598) fix(taplot-admin): save model ratings without reloading the comparison page
+- **日期**：2026-12-15 | **状态**：✅ 已合并
+- **问题**：评分提交后页面发生 303 跳转，导致视频播放器重建、比较模式和音频被重置、其他脚本草稿丢失。
+- **修复**：将评分表单改为同源 fetch 异步提交，保留 CSRF 校验和重定向兜底，仅刷新进度和已提交数据，不重建播放器。
+- **成果**：评分后播放位置、比较模式、音量和草稿均完整保留，97 个 QA/管理员表单测试本地全部通过。
 
 ### [#17438](https://github.com/Vispie-AI/VisPie_backend/pull/17438) fix(taplot): start Auto at 720p and prefer 1080p on known fast connections
 - **日期**：2026-12-14 | **状态**：✅ 已合并
