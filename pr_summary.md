@@ -1,12 +1,18 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-15 | 共 645 个 PR（已合并 558 · 关闭未合并 25 · 待合并 60）
-> 最后更新：2026-12-15
+> 统计周期：2026-04-11 ~ 2026-12-16 | 共 646 个 PR（已合并 558 · 关闭未合并 25 · 待合并 61）
+> 最后更新：2026-12-16
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
+
+### [#17748](https://github.com/Vispie-AI/VisPie_backend/pull/17748) fix(admin-deploy): 允许 Zuocan AI 合并 Amy 审核通过的提交后自动发布
+- **日期**：2026-12-16 | **状态**：🔀 待合并
+- **问题**：Zuocan AI 合并 Amy 批准 PR 后自动发布被拒，因合并者不在名单。
+- **修复**：将 `zuocan-ai-git[bot]` 加入 Taplot Admin 发布名单。
+- **成果**：Zuocan AI 合并后可触发自动发布，其余路径不受影响。
 
 ### [#17598](https://github.com/Vispie-AI/VisPie_backend/pull/17598) fix(taplot-admin): save model ratings without reloading the comparison page
 - **日期**：2026-12-15 | **状态**：✅ 已合并
