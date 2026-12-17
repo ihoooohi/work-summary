@@ -1,13 +1,24 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-16 | 共 646 个 PR（已合并 558 · 关闭未合并 25 · 待合并 61）
-> 最后更新：2026-12-16
+> 统计周期：2026-04-11 ~ 2026-12-17 | 共 649 个 PR（已合并 560 · 关闭未合并 25 · 待合并 62）
+> 最后更新：2026-12-17
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
 
+### [#17984](https://github.com/Vispie-AI/VisPie_backend/pull/17984) fix(vmos): 从作品片头实测出画时间，排除截图和剧情选择等待
+- **日期**：2026-12-17 | **状态**：✅ 已合并
+- **问题**：云手机巡检续播时，误将选项等待时间计入首帧加载耗时，导致出现29.6秒的虚假慢加载告警。
+- **修复**：从作品片头实播开始计时，将截图检测与视频首帧出画分开处理，缺少可靠计时时保留未测得状态。
+- **成果**：首播和选项等待分开计时，16项测试全部通过，彻底消除因续播造成的误告警。
+
+### [#17967](https://github.com/Vispie-AI/VisPie_backend/pull/17967) fix(taplot): enable VMOS prechecks for a single verified runner
+- **日期**：2026-12-17 | **状态**：✅ 已合并
+- **问题**：后台VMOS节点已部署，但负责取任务的云手机实例访问时返回403，导致预检结果无法回写。
+- **修复**：只识别一台经Google验证的专属运行实例，每次取一项任务，手机测试后结果回写原提交，人工跳过后晚到结果自动拒绝。
+- **成果**：指定实例可正常轮询预检队列并回写结果，共享服务账号不入审核白名单，权限边界明确。
 ### [#17748](https://github.com/Vispie-AI/VisPie_backend/pull/17748) fix(admin-deploy): 允许 Zuocan AI 合并 Amy 审核通过的提交后自动发布
 - **日期**：2026-12-16 | **状态**：🔀 待合并
 - **问题**：Zuocan AI 合并 Amy 批准 PR 后自动发布被拒，因合并者不在名单。
@@ -1984,6 +1995,7 @@
 
 ## 二、新功能开发（feat:）
 
+
 ### [#17404](https://github.com/Vispie-AI/VisPie_backend/pull/17404) feat(taplot-admin): redesign Quality › Model eval workbench UI & stop-loss fast-close flow
 - **日期**：2026-12-13 | **状态**：✅ 已合并
 - **问题**：评测控制台布局凌乱、止损流程缺失，评审员须多次切换页面完成视频对比与打分，整体效率低。
@@ -3062,6 +3074,11 @@
 
 ## 三、文档建设（docs:）
 
+### [#17991](https://github.com/Vispie-AI/VisPie_backend/pull/17991) ci: pilot GKE scope and verdict jobs, guard temporary macOS pushes on demand
+- **日期**：2026-12-17 | **状态**：🔀 待合并
+- **问题**：现有CI大量使用GitHub托管运行器，macOS分钟费用较高，Linux汇总作业调度存在Pod翻倍问题。
+- **修复**：试点GKE运行器承接Linux选测，新增macOS单次推送检查门卫，将汇总队列移至独立命名空间并限制运行器对象。
+- **成果**：两条GKE选测均已通过，删除试跑变量后现有配置不变，估算每月可节省约32美元，暂缓扩大等待进一步验证。
 ### [#17429](https://github.com/Vispie-AI/VisPie_backend/pull/17429) perf(ci): parallelize devbox web-gateway & roster-db jobs and skip roster-db for isolated admin_qa changes
 - **日期**：2026-12-14 | **状态**：🔀 待合并
 - **问题**：Devbox PR CI 串行执行 roster-db 任务（约 12 分钟）和 3 个 web-gateway 分片，导致整体 CI 耗时过长。
