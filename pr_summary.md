@@ -1,7 +1,7 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-17 | 共 649 个 PR（已合并 560 · 关闭未合并 25 · 待合并 62）
-> 最后更新：2026-12-17
+> 统计周期：2026-04-11 ~ 2026-12-18 | 共 651 个 PR（已合并 561 · 关闭未合并 25 · 待合并 63）
+> 最后更新：2026-12-18
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
@@ -1995,6 +1995,17 @@
 
 ## 二、新功能开发（feat:）
 
+### [#18122](https://github.com/Vispie-AI/VisPie_backend/pull/18122) feat(quota): 分离 Taplot Batch 与共享号池部署，保护两侧额度并支持回滚
+- **日期**：2026-12-18 | **状态**：🔀 待合并
+- **问题**：Taplot Batch 与共享号池共用同一入口，工作区升级导致 403 时多名同事同时无法借号。
+- **修复**：为 Batch 和 SuperAgent 增加可分机部署的独立号池，三族模型分别保留并发和调用次数限额。
+- **成果**：Batch 发布或重启不再要求共享 Worker 同步升级，故障时支持保留磁盘并回滚到原路径。
+
+### [#18099](https://github.com/Vispie-AI/VisPie_backend/pull/18099) feat(taplot-admin): show per-check evidence for VMOS playback
+- **日期**：2026-12-18 | **状态**：✅ 已合并
+- **问题**：VMOS 云手机质检结果需从英文字段中自行推断，无法直观看到每项检查依据和实测值。
+- **修复**：在质检详情页逐项展示首帧时间、黑白屏、画面变化、播放卡死、点击响应和异常，含实测值与文字状态。
+- **成果**：从列表或节点详情均可查看同一份六项清单，重跑不继承旧数据，不影响审核判断和发布流程。
 
 ### [#17404](https://github.com/Vispie-AI/VisPie_backend/pull/17404) feat(taplot-admin): redesign Quality › Model eval workbench UI & stop-loss fast-close flow
 - **日期**：2026-12-13 | **状态**：✅ 已合并
