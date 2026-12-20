@@ -1,7 +1,7 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-18 | 共 651 个 PR（已合并 561 · 关闭未合并 25 · 待合并 63）
-> 最后更新：2026-12-18
+> 统计周期：2026-04-11 ~ 2026-12-20 | 共 654 个 PR（已合并 561 · 关闭未合并 26 · 待合并 65）
+> 最后更新：2026-12-20
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
@@ -3084,6 +3084,24 @@
 ---
 
 ## 三、文档建设（docs:）
+
+### [#18335](https://github.com/Vispie-AI/VisPie_backend/pull/18335) ci: 补齐 #17991 的 GKE 正式开关，分批接入 15 项只读 PR 检查
+- **日期**：2026-12-20 | **状态**：🔀 待合并
+- **问题**：现有 GKE 开关只支持单个 PR 编号，无法按组启用新增的 15 项只读 PR 检查。
+- **修复**：在 #17991 基础上补充分组开关配置，将 14 项普通检查与后端镜像构建分开控制，默认关闭不影响发布。
+- **成果**：草稿已提交待限定试跑，正式开关均需手动启用，不自动合并。
+
+### [#18331](https://github.com/Vispie-AI/VisPie_backend/pull/18331) test(ci): isolated Taplot and Devbox queue comparison (do not merge)
+- **日期**：2026-12-20 | **状态**：🚫 已关闭
+- **问题**：需要对比普通 PR 检查与有界队列在 Taplot 和 Devbox 中的执行差异。
+- **修复**：创建临时测量 PR，验证只读保护扫描和预览构建输入，不申请审批、不发布生产。
+- **成果**：测量完成后 PR 已关闭，试验数据仅供参考，无任何生产改动。
+
+### [#18328](https://github.com/Vispie-AI/VisPie_backend/pull/18328) ci: isolate P0 cost trials and preflight P1 review and release work
+- **日期**：2026-12-20 | **状态**：🔀 待合并
+- **问题**：CI 存在无效运行消耗计费分钟，包括重复拉取代码、等待过期审批等问题。
+- **修复**：隔离 P0 成本试验，预备 P1 评审与发布流程，三项按需启用，默认保持原路径不变。
+- **成果**：通过 535 项工作流测试，预计可节省约 $21-25/月，仍需完整账单验证后确认。
 
 ### [#17991](https://github.com/Vispie-AI/VisPie_backend/pull/17991) ci: pilot GKE scope and verdict jobs, guard temporary macOS pushes on demand
 - **日期**：2026-12-17 | **状态**：🔀 待合并
