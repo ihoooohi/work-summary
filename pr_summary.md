@@ -1,7 +1,7 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-20 | 共 654 个 PR（已合并 561 · 关闭未合并 26 · 待合并 65）
-> 最后更新：2026-12-20
+> 统计周期：2026-04-11 ~ 2026-12-21 | 共 657 个 PR（已合并 564 · 关闭未合并 26 · 待合并 65）
+> 最后更新：2026-12-21
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
@@ -1995,6 +1995,23 @@
 
 ## 二、新功能开发（feat:）
 
+### [#18401](https://github.com/Vispie-AI/VisPie_backend/pull/18401) feat(breakdown): similar-story links from 50% with high-similarity vs framework-reference tiers
+- **日期**：2026-12-21 | **状态**：✅ 已合并
+- **问题**：相似剧情 tile 因晋江书卡与英文竖屏短剧配对中无非改编对达到 80% 阈值（最高 64%），导致 tile 显示全为 0。
+- **修复**：将相似剧情链接起始阈值降至 50%，并按"高度相似（≥80%）"和"框架参考（50–79%）"两级分层展示。
+- **成果**：相似剧情 tile 不再全为 0，低相似度结果也能分层呈现，便于运营参考与决策。
+
+### [#18385](https://github.com/Vispie-AI/VisPie_backend/pull/18385) feat(breakdown): expand drama-novel mapping recall, Chinese similarity notes, and UI display
+- **日期**：2026-12-21 | **状态**：✅ 已合并
+- **问题**：小说与短剧映射管道召回率低，相似度说明仅有英文，且 /breakdown/mapping 控制台页面 UI 展示不完整。
+- **修复**：扩展 novel_drama_recall.py 支持 book_card_breakdown 全书卡并行召回，新增中文结构化相似度解释，更新控制台页面展示逻辑。
+- **成果**：映射召回覆盖率提升，运营可在控制台直接查看中文相似度分析，UI 展示更全面完整。
+
+### [#18367](https://github.com/Vispie-AI/VisPie_backend/pull/18367) feat(admin): CI cost page (GitHub bill + GCP CI machines, per workflow)
+- **日期**：2026-12-21 | **状态**：✅ 已合并
+- **问题**：管理后台缺少 CI 成本可视化页面，GitHub 和 GCP CI 机器费用无法统一追踪，团队难以管控每日成本。
+- **修复**：在 Admin 新增 /costs/ci 页面，按 runner 类型统计每日 GitHub 费用（含 $100/天预算线）及 GCP CI 机器实际账单，支持按工作流维度拆解。
+- **成果**：团队可实时监控 CI 成本并按工作流拆解费用，便于识别高消耗流水线并做出优化决策。
 ### [#18122](https://github.com/Vispie-AI/VisPie_backend/pull/18122) feat(quota): 分离 Taplot Batch 与共享号池部署，保护两侧额度并支持回滚
 - **日期**：2026-12-18 | **状态**：🔀 待合并
 - **问题**：Taplot Batch 与共享号池共用同一入口，工作区升级导致 403 时多名同事同时无法借号。
