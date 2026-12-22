@@ -1,7 +1,7 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-21 | 共 657 个 PR（已合并 564 · 关闭未合并 26 · 待合并 65）
-> 最后更新：2026-12-21
+> 统计周期：2026-04-11 ~ 2026-12-22 | 共 658 个 PR（已合并 565 · 关闭未合并 26 · 待合并 65）
+> 最后更新：2026-12-22
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
@@ -1995,6 +1995,11 @@
 
 ## 二、新功能开发（feat:）
 
+### [#18520](https://github.com/Vispie-AI/VisPie_backend/pull/18520) feat(admin): set the CI cost tips' sums off in colour
+- **日期**：2026-12-22 | **状态**：✅ 已合并
+- **问题**：CI 成本页面悬浮提示中，汇总行与明细行外观相同，难以区分三类费用。
+- **修复**：为付给 GitHub、GCP 机器费用和总计三个汇总行分别添加蓝/黄/绿色背景色带。
+- **成果**：管理员可快速辨认各类汇总数据，CI 成本报表可读性显著提升。
 ### [#18401](https://github.com/Vispie-AI/VisPie_backend/pull/18401) feat(breakdown): similar-story links from 50% with high-similarity vs framework-reference tiers
 - **日期**：2026-12-21 | **状态**：✅ 已合并
 - **问题**：相似剧情 tile 因晋江书卡与英文竖屏短剧配对中无非改编对达到 80% 阈值（最高 64%），导致 tile 显示全为 0。
