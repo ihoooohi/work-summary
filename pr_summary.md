@@ -1,12 +1,24 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-22 | 共 658 个 PR（已合并 565 · 关闭未合并 26 · 待合并 65）
-> 最后更新：2026-12-22
+> 统计周期：2026-04-11 ~ 2026-12-23 | 共 672 个 PR（已合并 576 · 关闭未合并 26 · 待合并 68）
+> 最后更新：2026-12-23
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
+
+### [#19017](https://github.com/Vispie-AI/VisPie_backend/pull/19017) fix(quota-pool): undo brings back sign-ins that were renewed half way
+- **日期**：2026-12-23 | **状态**：🔀 待合并
+- **问题**：号池搬家脚本在目标机器中途续登后，撤销和继续两条路都走不通，只能手工挪文件。
+- **修复**：撤销时自动将已续期登录加密送回原机器，遇到冲突暂停让人决定留哪份。
+- **成果**：搬家中断场景可安全恢复，无需重新登录，任何数据都不丢失。
+
+### [#19012](https://github.com/Vispie-AI/VisPie_backend/pull/19012) fix(personal-accounts): never bill a turn past a colleague's dead sign-in
+- **日期**：2026-12-23 | **状态**：🔀 待合并
+- **问题**：同事登录失效时仍走公司付费兜底，违反 11-14 决策，旧测试也与代码矛盾。
+- **修复**：会话中碰到任何失效登录均不走付费路径，直接提示重新登录；等待限流仍保留。
+- **成果**：避免因失效登录产生意外计费，决策文档与代码行为重新一致。
 
 ### [#17984](https://github.com/Vispie-AI/VisPie_backend/pull/17984) fix(vmos): 从作品片头实测出画时间，排除截图和剧情选择等待
 - **日期**：2026-12-17 | **状态**：✅ 已合并
@@ -1995,6 +2007,72 @@
 
 ## 二、新功能开发（feat:）
 
+### [#19014](https://github.com/Vispie-AI/VisPie_backend/pull/19014) feat(taplot-quota): run release 11191 and the lender as on taplot-batch
+- **日期**：2026-12-23 | **状态**：✅ 已合并
+- **问题**：主干仓库号池独立机器设置过旧，按旧配置重建会导致出借程序无法启动且内存不足。
+- **修复**：将 12-23 线上正在运行的机器规格（64 GB）和版本号（11191）补入仓库配置。
+- **成果**：仓库配置与线上一致，重建机器可直接使用，不再依赖人工记录。
+
+### [#18838](https://github.com/Vispie-AI/VisPie_backend/pull/18838) feat(quota-pool): keep the batch workspace's borrowing unchanged when the pool moves
+- **日期**：2026-12-23 | **状态**：✅ 已合并
+- **问题**：原切换方案让批量工作区像外部用户借号，会丢失 Yohan 网关通道并无法使用 Kimi/MiniMax。
+- **修复**：批量工作区将模型请求整体转发给号池新机器，由新机器按原规则挑号和调度。
+- **成果**：号池搬家后批量工作区借号行为不变，可用模型和通道全部保留，默认不影响线上。
+
+### [#18837](https://github.com/Vispie-AI/VisPie_backend/pull/18837) feat(quota-vm): switch the shared pool's two entrances between machines
+- **日期**：2026-12-23 | **状态**：✅ 已合并
+- **问题**：入口切换工具仅存于个人电脑，存在与他人发布冲突、退回顺序出错等多处风险。
+- **修复**：将切换脚本入仓，默认只显示计划，加 --apply 才执行，切前核对版本和并发发布状态。
+- **成果**：切换可由任何人安全运行，未满足条件时拒绝执行，流量不会误切。
+
+### [#18808](https://github.com/Vispie-AI/VisPie_backend/pull/18808) feat(super-zane): let the pool patrol follow the shared pool to taplot-quota
+- **日期**：2026-12-23 | **状态**：✅ 已合并
+- **问题**：Zane 号池巡检写死登录旧机器，号池搬家后读到过期数据，席位掉线无人知晓。
+- **修复**：新增配置项让巡检指向新机器，说明 Zane 和 Yohan 切换时各自需要的操作步骤。
+- **成果**：一次配置修改即可让巡检跟随号池迁移，掉线告警持续有效。
+
+### [#18797](https://github.com/Vispie-AI/VisPie_backend/pull/18797) feat(personal-accounts): renew the same Claude account in place
+- **日期**：2026-12-23 | **状态**：✅ 已合并
+- **问题**：失效的 Claude 账号重新登录后会生成新记录和新编号，借号名单需手动更新。
+- **修复**：登录前先查询账号身份，本人名下已有同名号则原地替换旧登录，编号和首次时间不变。
+- **成果**：同一账号多次续登只保留一条记录，编号稳定，借号名单无需维护。
+
+### [#18796](https://github.com/Vispie-AI/VisPie_backend/pull/18796) feat(taplot-quota): let the batch workspace borrow from the pool machine
+- **日期**：2026-12-23 | **状态**：🔀 待合并
+- **问题**：号池搬到独立机器后，批量工作区本机将没有 Claude/Gemini 登录可用。
+- **修复**：提供开关脚本 batch-borrow.mjs，on 时让批量工作区通过入口向号池新机器借号。
+- **成果**：合并不改线上，切换时手动运行脚本即可平滑过渡，风险可控。
+
+### [#18795](https://github.com/Vispie-AI/VisPie_backend/pull/18795) feat(taplot-quota): alert when the quota VM, its containers or its data disk fail
+- **日期**：2026-12-23 | **状态**：✅ 已合并
+- **问题**：号池新机器停机、容器挂掉、磁盘满或无可用号时无任何告警通知。
+- **修复**：机器每分钟自查，连续约 5 分钟异常则由 Zuocan AI 在飞书群 @ Zuocan，恢复后再通知。
+- **成果**：四类故障场景均有告警，12-23 已在线上启用，合并只补齐代码和登记。
+
+### [#18787](https://github.com/Vispie-AI/VisPie_backend/pull/18787) feat(quota-pool): handover script between taplot-batch and taplot-quota
+- **日期**：2026-12-23 | **状态**：✅ 已合并
+- **问题**：号池搬家全靠人工记步骤，遗漏停止旧容器会导致双机同时续登从而掉号。
+- **修复**：提供迁移和回退脚本，先隐藏登录文件再交接，支持中断后重复运行和 undo 退回。
+- **成果**：搬家流程可重复执行，断网或中断均可安全撤销，显著降低人工失误风险。
+
+### [#18772](https://github.com/Vispie-AI/VisPie_backend/pull/18772) feat(taplot-gate): switch where the batch workspace's shared accounts live
+- **日期**：2026-12-23 | **状态**：✅ 已合并
+- **问题**：号池搬到新机器后入口只会把借号和加号请求送到旧机器，半切换会导致账号存错位置。
+- **修复**：为入口新增三档开关（旧机器/暂停/新机器），借号和加号请求一起切换。
+- **成果**：合并后线上默认不变，切换时一条命令同步拨流量，不会出现账号分裂。
+
+### [#18771](https://github.com/Vispie-AI/VisPie_backend/pull/18771) feat(taplot-quota-vm): a machine of its own for the shared account pool
+- **日期**：2026-12-23 | **状态**：✅ 已合并
+- **问题**：号池与批量工作区同进程，工作区重启则所有借号中断，12-17 曾断约 6.5 小时。
+- **修复**：为号池准备独立机器 taplot-quota，账号存于独立数据盘，镜像和版本写死不自动更新。
+- **成果**：号池与批量工作区解耦，重建机器不丢账号，合并时机器为空不影响线上。
+
+### [#18765](https://github.com/Vispie-AI/VisPie_backend/pull/18765) feat(devbox): send the Admin CI cost chart through Zuocan AI after approval
+- **日期**：2026-12-23 | **状态**：✅ 已合并
+- **问题**：现有云主机不能直接读取费用快照，Admin CI 成本图无法每日自动推送到群。
+- **修复**：新增只返回 CI 日报的只读入口，复用已有机器凭证，不开放 BigQuery 或存储桶。
+- **成果**：Zuocan AI 可在每天北京时间 07:00 向指定群推送 CI 日成本图，合并只发布入口，定时器需单独启用。
+
 ### [#18520](https://github.com/Vispie-AI/VisPie_backend/pull/18520) feat(admin): set the CI cost tips' sums off in colour
 - **日期**：2026-12-22 | **状态**：✅ 已合并
 - **问题**：CI 成本页面悬浮提示中，汇总行与明细行外观相同，难以区分三类费用。
@@ -3106,6 +3184,12 @@
 ---
 
 ## 三、文档建设（docs:）
+
+### [#18840](https://github.com/Vispie-AI/VisPie_backend/pull/18840) ci(devbox): run the shared account sign-in and renewal tests
+- **日期**：2026-12-23 | **状态**：✅ 已合并
+- **问题**：续登改动 #18797 带来 12 条测试，但测试清单未列入且 CI 环境缺少登录库，测试从未运行。
+- **修复**：在现有 dsh 检查任务中新增步骤，安装登录库并运行账号保存、续登及 quota-pool 相关测试。
+- **成果**：合计新增 50+ 条测试进入 CI，续登改动今后无法在绿灯下悄悄引入回归。
 
 ### [#18335](https://github.com/Vispie-AI/VisPie_backend/pull/18335) ci: 补齐 #17991 的 GKE 正式开关，分批接入 15 项只读 PR 检查
 - **日期**：2026-12-20 | **状态**：🔀 待合并
