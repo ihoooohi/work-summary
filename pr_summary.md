@@ -1,13 +1,36 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-23 | 共 672 个 PR（已合并 576 · 关闭未合并 26 · 待合并 68）
-> 最后更新：2026-12-23
+> 统计周期：2026-04-11 ~ 2026-12-24 | 共 678 个 PR（已合并 582 · 关闭未合并 26 · 待合并 68）
+> 最后更新：2026-12-24
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
 
+### [#19150](https://github.com/Vispie-AI/VisPie_backend/pull/19150) fix(admin): the quota pool page says when Claude is somewhat slower than usual
+- **日期**：2026-12-24 | **状态**：✅ 已合并
+- **问题**：号池监控页「快慢」结论阈值过高（慢40%以上才提示），实际慢37%时却显示"和平时一样快"。
+- **修复**：将判断分三级——15%内为"差不多"，15%–40%为"慢一点"，40%以上为"变慢了"。
+- **成果**：页面能准确反映实际速度变化，P90慢37%时也能正确提示"比平时慢一点"。
+
+### [#19126](https://github.com/Vispie-AI/VisPie_backend/pull/19126) fix(admin): open the quota pool page without waiting for its sources, drop the old machine
+- **日期**：2026-12-24 | **状态**：✅ 已合并
+- **问题**：号池监控页首次打开需等所有数据来源响应，因次要接口超时最慢达15秒才能显示。
+- **修复**：后台定时预读数据并缓存；次要数据1秒未返回则先显示页面约3秒后自动补充；移除旧机器taplot-batch。
+- **成果**：页面打开无需等待，提升用户体验，同时去除已停用旧机器的监控数据。
+
+### [#19066](https://github.com/Vispie-AI/VisPie_backend/pull/19066) fix(admin): quota pool page no longer calls all-failed steady or a quiet hour stale
+- **日期**：2026-12-24 | **状态**：✅ 已合并
+- **问题**：号池监控页结论不准：全部借号失败时仍显示"很稳"，空闲20分钟就误报数据停滞。
+- **修复**：重算借号健康度，0次成功时明确报障；区分"没人借号"和"采集停了"两种空闲状态。
+- **成果**：修复3条Amy指出的误判，监控结论更准确，不再误导运营。
+
+### [#19025](https://github.com/Vispie-AI/VisPie_backend/pull/19025) fix(agent-gateway): move the usage collector to taplot-quota and keep its state
+- **日期**：2026-12-24 | **状态**：✅ 已合并
+- **问题**：号池2026-12-23从taplot-batch迁移到taplot-quota后，用量采集程序未随迁，看板从16:02起停止更新。
+- **修复**：更新采集程序启动参数指向新机器路径，后台新增认证taplot-quota机器，并编写install.sh实现安全迁移。
+- **成果**：采集程序成功部署到新机器，数据看板恢复正常更新，历史累计数据完整保留。
 ### [#19017](https://github.com/Vispie-AI/VisPie_backend/pull/19017) fix(quota-pool): undo brings back sign-ins that were renewed half way
 - **日期**：2026-12-23 | **状态**：🔀 待合并
 - **问题**：号池搬家脚本在目标机器中途续登后，撤销和继续两条路都走不通，只能手工挪文件。
@@ -2007,6 +2030,17 @@
 
 ## 二、新功能开发（feat:）
 
+### [#19067](https://github.com/Vispie-AI/VisPie_backend/pull/19067) feat(taplot-quota): alarm on failing lender calls and stop lending used-up accounts
+- **日期**：2026-12-24 | **状态**：✅ 已合并
+- **问题**：出借程序占Claude借号约51%流量，借号大量失败时无报警，用完额度的账号也会继续被借出。
+- **修复**：每次借号后写日志，health.sh每分钟统计失败率并按现有门槛触发报警；用完额度的账号恢复前不再参与借号。
+- **成果**：出借程序故障可及时发现并报警，同时避免将已耗尽额度的账号借出给用户。
+
+### [#19059](https://github.com/Vispie-AI/VisPie_backend/pull/19059) feat(admin): add the quota pool page beside Agent Gateway
+- **日期**：2026-12-24 | **状态**：✅ 已合并
+- **问题**：要了解号池借号状态、使用情况和机器健康，需在多个页面手动拼凑数据，效率低。
+- **修复**：在后台侧边栏Agent Gateway下新增"Quota pool"页，分总览、号、使用、快慢、机器五个标签，每分钟自动刷新。
+- **成果**：运营可在一个页面直接看到号池当前是否可用及需要处理的问题，仅只读不影响现有功能。
 ### [#19014](https://github.com/Vispie-AI/VisPie_backend/pull/19014) feat(taplot-quota): run release 11191 and the lender as on taplot-batch
 - **日期**：2026-12-23 | **状态**：✅ 已合并
 - **问题**：主干仓库号池独立机器设置过旧，按旧配置重建会导致出借程序无法启动且内存不足。
