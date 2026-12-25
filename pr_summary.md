@@ -1,13 +1,24 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-24 | 共 678 个 PR（已合并 582 · 关闭未合并 26 · 待合并 68）
-> 最后更新：2026-12-24
+> 统计周期：2026-04-11 ~ 2026-12-25 | 共 681 个 PR（已合并 584 · 关闭未合并 26 · 待合并 69）
+> 最后更新：2026-12-25
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
 
+### [#19514](https://github.com/Vispie-AI/VisPie_backend/pull/19514) fix(breakdown): keep known pairs outside top-k in recall candidates
+- **日期**：2026-12-25 | **状态**：✅ 已合并
+- **问题**：已知改编对若排名超出 top-k 范围，会被排除在候选集外，导致下游相似度计算遗漏这些重要配对。
+- **修复**：修改 recall() 逻辑，始终将 key in known 的配对保留在 candidates.jsonl 中，不受 top-k 限制。
+- **成果**：已知改编对不再因排名靠后而被漏掉，下游相似度评分覆盖更完整。
+
+### [#19451](https://github.com/Vispie-AI/VisPie_backend/pull/19451) fix(taplot-quota): keep summaries 5 minutes apart so none is dropped
+- **日期**：2026-12-25 | **状态**：🔀 待合并
+- **问题**：号池报警"原因"字段有时丢失，根因是两份总结在5分钟内连续写入，Google策略只转发第一条，第二条直接被丢弃。
+- **修复**：确保两份总结之间至少间隔5分钟，未到时间的先暂存下次再发；并将新策略编号登记进清单。
+- **成果**：报警"原因"字段不再丢失，第9分钟最关键总结的优先级得到保证，报警内容更准确完整。
 ### [#19150](https://github.com/Vispie-AI/VisPie_backend/pull/19150) fix(admin): the quota pool page says when Claude is somewhat slower than usual
 - **日期**：2026-12-24 | **状态**：✅ 已合并
 - **问题**：号池监控页「快慢」结论阈值过高（慢40%以上才提示），实际慢37%时却显示"和平时一样快"。
@@ -2030,6 +2041,11 @@
 
 ## 二、新功能开发（feat:）
 
+### [#19407](https://github.com/Vispie-AI/VisPie_backend/pull/19407) feat(taplot-quota): say in the alert who is hit, why and what to do
+- **日期**：2026-12-25 | **状态**：✅ 已合并
+- **问题**：号池报警内容不清晰，同一件事重复发多条，且不说明影响谁、原因是什么、应该怎么处理。
+- **修复**：改为最多五行大白话报警，包含事件、受影响对象、原因、建议操作和开始时间，同一事件只发一条，恢复时补发一行通知。
+- **成果**：报警去向改为直接私聊 Zuocan，可读性大幅提升，噪音明显减少。
 ### [#19067](https://github.com/Vispie-AI/VisPie_backend/pull/19067) feat(taplot-quota): alarm on failing lender calls and stop lending used-up accounts
 - **日期**：2026-12-24 | **状态**：✅ 已合并
 - **问题**：出借程序占Claude借号约51%流量，借号大量失败时无报警，用完额度的账号也会继续被借出。
