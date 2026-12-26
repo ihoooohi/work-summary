@@ -1,12 +1,18 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-25 | 共 681 个 PR（已合并 584 · 关闭未合并 26 · 待合并 69）
-> 最后更新：2026-12-25
+> 统计周期：2026-04-11 ~ 2026-12-26 | 共 683 个 PR（已合并 585 · 关闭未合并 26 · 待合并 70）
+> 最后更新：2026-12-26
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
+
+### [#19611](https://github.com/Vispie-AI/VisPie_backend/pull/19611) fix(admin): D1 & funnel shows Meta's iOS and Android spend by platform
+- **日期**：2026-12-26 | **状态**：🔀 待合并
+- **问题**：后台「D1 & funnel」页选安卓或 iOS 时，仍将两个平台的 Meta 花费总数都计入该平台，导致数据错误。
+- **修复**：为各平台过滤 Meta 广告数据，选安卓或 iOS 时只显示对应平台的花费、点击、安装及安装成本。
+- **成果**：后台获客页数据按平台准确拆分，各平台数据独立展示，选全部时保持原有逻辑不变。
 
 ### [#19514](https://github.com/Vispie-AI/VisPie_backend/pull/19514) fix(breakdown): keep known pairs outside top-k in recall candidates
 - **日期**：2026-12-25 | **状态**：✅ 已合并
@@ -2040,6 +2046,12 @@
 ---
 
 ## 二、新功能开发（feat:）
+
+### [#19533](https://github.com/Vispie-AI/VisPie_backend/pull/19533) feat(breakdown): lower similar-story reference threshold from 50% to 40%
+- **日期**：2026-12-25 | **状态**：✅ 已合并
+- **问题**：相似剧本引用阈值为 50%，导致 40–49% 相似度的跨家族验证引用未被纳入 breakdown/mapping 页面展示。
+- **修复**：将 SIM_LINK、SIM_RECHECK 和 SIMILAR_LINK 三个阈值从 50 下调至 40，并同步更新 UI 文案和单元测试。
+- **成果**：breakdown/mapping 页面现纳入 40–79% 相似度的跨家族验证引用，Python 32 个测试通过，Go vet 及测试均正常。
 
 ### [#19407](https://github.com/Vispie-AI/VisPie_backend/pull/19407) feat(taplot-quota): say in the alert who is hit, why and what to do
 - **日期**：2026-12-25 | **状态**：✅ 已合并
