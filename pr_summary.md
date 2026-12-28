@@ -1,13 +1,18 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-26 | 共 683 个 PR（已合并 585 · 关闭未合并 26 · 待合并 70）
-> 最后更新：2026-12-26
+> 统计周期：2026-04-11 ~ 2026-12-28 | 共 684 个 PR（已合并 586 · 关闭未合并 26 · 待合并 70）
+> 最后更新：2026-12-28
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
 
+### [#19751](https://github.com/Vispie-AI/VisPie_backend/pull/19751) fix(admin): reconcile novel–drama matches across adaptation, similarity and breakdown filters
+- **日期**：2026-12-28 | **状态**：✅ 已合并
+- **问题**：内容研究页切换改编/相似剧情时统计口径不一致，拆解状态下筛选条件意外重置。
+- **修复**：统一两类关系去重逻辑，切换拆解时保留关系和搜索，各统计指标独立分组。
+- **成果**：可准确对比改编和相似剧情的书/剧/关系对数量，翻页与视图切换不影响总计。
 ### [#19611](https://github.com/Vispie-AI/VisPie_backend/pull/19611) fix(admin): D1 & funnel shows Meta's iOS and Android spend by platform
 - **日期**：2026-12-26 | **状态**：🔀 待合并
 - **问题**：后台「D1 & funnel」页选安卓或 iOS 时，仍将两个平台的 Meta 花费总数都计入该平台，导致数据错误。
