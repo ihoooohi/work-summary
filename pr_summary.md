@@ -1,12 +1,30 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-28 | 共 684 个 PR（已合并 586 · 关闭未合并 26 · 待合并 70）
-> 最后更新：2026-12-28
+> 统计周期：2026-04-11 ~ 2026-12-31 | 共 693 个 PR（已合并 595 · 关闭未合并 26 · 待合并 70）
+> 最后更新：2026-12-31
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
+
+### [#20875](https://github.com/Vispie-AI/VisPie_backend/pull/20875) fix(admin): keep the CI cost page's GCP caption clear of the bars
+- **日期**：2026-12-31 | **状态**：✅ 已合并
+- **问题**：CI 成本页面的 GCP 说明文字与柱状图重叠，影响可读性。
+- **修复**：调整说明标签的位置，确保其不与图表柱子交叉遮挡。
+- **成果**：GCP 费用图表文字说明清晰可见，界面展示更整洁。
+
+### [#20718](https://github.com/Vispie-AI/VisPie_backend/pull/20718) fix(taplot-admin): GCP 费用 V2 keeps no half-filled bill and says when a grant expired
+- **日期**：2026-12-31 | **状态**：✅ 已合并
+- **问题**：GCP 费用 V2 标签页在授权过期时不提示，且可能展示不完整的账单数据。
+- **修复**：增加授权到期提醒，并过滤掉未完全填充的账单记录，避免展示半截数据。
+- **成果**：GCP 费用 V2 数据展示更可靠，授权状态透明，用户体验提升。
+
+### [#20647](https://github.com/Vispie-AI/VisPie_backend/pull/20647) fix(taplot-pool): store idle Space snapshots in the disk's region
+- **日期**：2026-12-30 | **状态**：✅ 已合并
+- **问题**：闲置 Space 快照存储时未按磁盘所在区域存放，导致跨区快照产生额外费用及延迟。
+- **修复**：修改快照存储逻辑，确保快照保存在与磁盘相同的区域。
+- **成果**：快照存储成本降低，跨区延迟消除，资源管理更合规。
 
 ### [#19751](https://github.com/Vispie-AI/VisPie_backend/pull/19751) fix(admin): reconcile novel–drama matches across adaptation, similarity and breakdown filters
 - **日期**：2026-12-28 | **状态**：✅ 已合并
@@ -2052,6 +2070,24 @@
 
 ## 二、新功能开发（feat:）
 
+### [#20873](https://github.com/Vispie-AI/VisPie_backend/pull/20873) feat(admin): show which accounts each Lark Agent uses on the quota pool page
+- **日期**：2026-12-31 | **状态**：✅ 已合并
+- **问题**：管理员无法在配额池页面直观看到每个 Lark Agent 使用了哪些账号。
+- **修复**：在配额池页面新增账号归属展示，列出每个 Agent 对应的账号列表。
+- **成果**：管理员可清晰了解 Agent 与账号的绑定关系，便于配额管理和问题排查。
+
+### [#20706](https://github.com/Vispie-AI/VisPie_backend/pull/20706) feat(taplot-admin): add the GCP 费用 V2 tab, read live from the bill
+- **日期**：2026-12-31 | **状态**：✅ 已合并
+- **问题**：管理后台缺少实时 GCP 费用查看入口，团队需手动查询账单。
+- **修复**：新增 GCP 费用 V2 标签页，实时读取账单数据并展示在管理界面。
+- **成果**：团队可在后台直接查看 GCP 实时费用，提升成本监控效率。
+
+### [#20643](https://github.com/Vispie-AI/VisPie_backend/pull/20643) feat(studio): enable production panels in Zuocan Ying Studio with workspace billing
+- **日期**：2026-12-30 | **状态**：✅ 已合并
+- **问题**：Zuocan Ying Studio 的生产环境面板未启用，工作区计费功能缺失。
+- **修复**：为该 Studio 开启生产面板并接入工作区计费逻辑。
+- **成果**：Studio 生产环境功能完整上线，计费流程正常运转。
+
 ### [#19533](https://github.com/Vispie-AI/VisPie_backend/pull/19533) feat(breakdown): lower similar-story reference threshold from 50% to 40%
 - **日期**：2026-12-25 | **状态**：✅ 已合并
 - **问题**：相似剧本引用阈值为 50%，导致 40–49% 相似度的跨家族验证引用未被纳入 breakdown/mapping 页面展示。
@@ -3251,6 +3287,24 @@
 ---
 
 ## 三、文档建设（docs:）
+
+### [#20871](https://github.com/Vispie-AI/VisPie_backend/pull/20871) style(admin): brighten the CI cost page's light-theme chart colours
+- **日期**：2026-12-31 | **状态**：✅ 已合并
+- **问题**：CI 成本页面在浅色主题下图表颜色偏暗，对比度不足，影响辨识度。
+- **修复**：调亮浅色主题下的图表配色方案，提升视觉对比度。
+- **成果**：CI 成本图表在浅色模式下更清晰易读，用户体验改善。
+
+### [#20868](https://github.com/Vispie-AI/VisPie_backend/pull/20868) style(taplot-admin): brighter palette for GCP 费用 V2 on white
+- **日期**：2026-12-31 | **状态**：✅ 已合并
+- **问题**：GCP 费用 V2 页面在白色背景下配色偏暗，图表难以区分。
+- **修复**：为 GCP 费用 V2 页面在白色背景下换用更明亮的调色板。
+- **成果**：GCP 费用图表在白色背景下视觉层次清晰，整体美观度提升。
+
+### [#20662](https://github.com/Vispie-AI/VisPie_backend/pull/20662) chore(monitoring): check three core entries every 5 minutes
+- **日期**：2026-12-31 | **状态**：✅ 已合并
+- **问题**：三个核心服务入口缺乏定期监控，异常无法及时发现。
+- **修复**：新增每 5 分钟一次的核心入口健康检查配置。
+- **成果**：核心服务监控频率提升，故障发现时间大幅缩短。
 
 ### [#18840](https://github.com/Vispie-AI/VisPie_backend/pull/18840) ci(devbox): run the shared account sign-in and renewal tests
 - **日期**：2026-12-23 | **状态**：✅ 已合并
