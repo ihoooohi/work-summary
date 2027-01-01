@@ -1,13 +1,18 @@
 # 工作成果总结
 
-> 统计周期：2026-04-11 ~ 2026-12-31 | 共 693 个 PR（已合并 595 · 关闭未合并 26 · 待合并 70）
-> 最后更新：2026-12-31
+> 统计周期：2026-04-11 ~ 2027-01-01 | 共 694 个 PR（已合并 596 · 关闭未合并 26 · 待合并 70）
+> 最后更新：2027-01-01
 > 作者：@ihoooohi · 仓库：Vispie-AI/VisPie_backend
 
 ---
 
 ## 一、Bug 修复（fix:）
 
+### [#20926](https://github.com/Vispie-AI/VisPie_backend/pull/20926) fix(taplot-admin): close four gaps in the quota pool's Agent view
+- **日期**：2027-01-01 | **状态**：✅ 已合并
+- **问题**：号池监控「Agent」标签存在四处缺陷：标签页URL无法直接分享、分组逻辑误判轻度用户、账本缺天不提示易误读、键盘无法触发悬停提示。
+- **修复**：同步内外层URL使标签可直接链接，修正分组阈值（≥1次成功算用过），缺失账本天数在图上明示，为行元素补全键盘焦点tooltip。
+- **成果**：只读监控页可靠性提升，分组准确无Agent换组，无障碍访问通过键盘可正常触发提示。
 ### [#20875](https://github.com/Vispie-AI/VisPie_backend/pull/20875) fix(admin): keep the CI cost page's GCP caption clear of the bars
 - **日期**：2026-12-31 | **状态**：✅ 已合并
 - **问题**：CI 成本页面的 GCP 说明文字与柱状图重叠，影响可读性。
